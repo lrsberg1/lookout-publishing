@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lookout-publishing.lrsberg1.workers.dev/sitemap.xml
