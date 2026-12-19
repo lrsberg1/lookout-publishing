@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lookout Publishing — Free E-Ink &amp; Large Print Puzzle Generator | Lars Berg</title>
+  <meta name="description" content="Generate free hyperlinked Sudoku and Large Print Word Search PDFs sized for reMarkable Paper Pro, reMarkable 2, Kindle Scribe, US Letter, and A4. Explore full puzzle books by Lars Berg.">
+  <meta property="og:title" content="Lookout Publishing — Free E-Ink &amp; Large Print Puzzle Generator">
+  <meta property="og:description" content="Create instant hyperlinked E-Ink Sudoku and reader-friendly Large Print Word Search PDFs — toolbar-safe margins, unique solutions, no backwards words.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/eink-bundle-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Lookout Publishing home">
+        <img src="assets/favicon.svg" alt="" class="brand-mark" width="34" height="34">
+        <span class="brand-text">
+          <span class="brand-name">Lookout Publishing</span>
+          <span class="brand-byline">By Lars Berg</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#studio">Free Generator</a>
+        <a href="#catalog">Books &amp; Bundles</a>
+        <a href="#devices">E-Ink Guide</a>
+        <a href="#about">About</a>
+        <a href="https://lrsberg.gumroad.com" class="nav-cta" target="_blank" rel="noopener noreferrer">Gumroad Store</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="eyebrow">Free E-Ink &amp; Large Print Puzzle Studio</span>
+        <h1>Calm, readable puzzles for E-Ink tablets &amp; print.</h1>
+        <p class="hero-lead">
+          Generate a free 2-page PDF with verified unique-solution Sudoku or reader-friendly Word Searches — pre-sized with toolbar-safe margins and clickable Solution jumps for reMarkable &amp; Kindle Scribe, or crisp Large Print paper.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Puzzle Studio -->
+    <section id="studio" class="studio-section" aria-label="Free Puzzle Generator">
+      <div class="container">
+        <div class="studio-grid">
+          <!-- Controls -->
+          <aside class="studio-controls" aria-label="Puzzle Settings">
+            <div class="control-group">
+              <span class="control-label">Puzzle Type</span>
+              <div class="segmented" role="tablist" aria-label="Puzzle type">
+                <button type="button" id="btn-type-sudoku" class="seg-btn is-active" data-type="sudoku" role="tab" aria-selected="true">Sudoku</button>
+                <button type="button" id="btn-type-wordsearch" class="seg-btn" data-type="wordsearch" role="tab" aria-selected="false">Word Search</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="device-select" class="control-label">
+                <span>Device or Paper Size</span>
+                <span class="control-hint" id="device-spec-hint">7.1" × 9.4"</span>
+              </label>
+              <select id="device-select" class="field-select">
+                <optgroup label="E-Ink Tablets (Hyperlinked + Toolbar-Safe)">
+                  <option value="rm-paper-pro" selected>reMarkable Paper Pro (11.8" Color)</option>
+                  <option value="rm-move">reMarkable Paper Pro Move (7.3" Compact)</option>
+                  <option value="rm-2">reMarkable 2 / Paper Pure (10.3")</option>
+                  <option value="kindle-scribe">Kindle Scribe (10.2")</option>
+                </optgroup>
+                <optgroup label="Large Print Paper (Printable PDF)">
+                  <option value="us-letter">Large Print — US Letter (8.5" × 11")</option>
+                  <option value="a4">Large Print — A4 (210 × 297 mm)</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <!-- Sudoku Controls -->
+            <div id="sudoku-controls" class="control-group">
+              <span class="control-label">
+                <span>Difficulty</span>
+                <span class="control-hint">Unique solution verified</span>
+              </span>
+              <div class="segmented segmented-3" role="radiogroup" aria-label="Sudoku difficulty">
+                <button type="button" class="seg-btn" data-diff="easy" aria-checked="false">Easy</button>
+                <button type="button" class="seg-btn is-active" data-diff="medium" aria-checked="true">Medium</button>
+                <button type="button" class="seg-btn" data-diff="hard" aria-checked="false">Hard</button>
+              </div>
+            </div>
+
+            <!-- Word Search Controls -->
+            <div id="wordsearch-controls" class="control-group" hidden>
+              <label for="theme-select" class="control-label">
+                <span>Theme</span>
+                <span class="control-hint" id="ws-grid-hint">12×12 · 12 words</span>
+              </label>
+              <select id="theme-select" class="field-select">
+                <option value="cozy_cabin">Cozy Cabin Morning</option>
+                <option value="retro_60s_70s">Nostalgic 1960s &amp; 1970s</option>
+                <option value="nordic_hygge">Nordic Hygge</option>
+                <option value="woodland_wildlife">Woodland Wildlife</option>
+                <option value="coffeehouse">Coffeehouse &amp; Bakery</option>
+                <option value="autumn_harvest">Autumn Harvest</option>
+                <option value="stargazing">Stargazing Night</option>
+                <option value="herb_garden">Country Herb Garden</option>
+                <option value="custom">Custom Words (Type your own)</option>
+              </select>
+
+              <div id="custom-words-panel" class="custom-words-panel" hidden>
+                <label for="custom-title-input" class="sr-only">Custom Puzzle Title</label>
+                <input type="text" id="custom-title-input" class="field-input" value="My Custom Word Search" maxlength="38" placeholder="Puzzle title">
+                <label for="custom-words-input" class="sr-only">Custom Words</label>
+                <textarea id="custom-words-input" class="field-textarea" placeholder="Enter 5–15 words separated by commas or new lines (letters A-Z only)...">CABIN, COFFEE, PINECONE, HEARTH, LANTERN, BLANKET, AUTUMN, TRAIL, TIMBER, QUIET</textarea>
+                <p id="custom-words-status" class="inline-note">10 valid words ready (max 12 letters each for E-Ink).</p>
+              </div>
+
+              <label class="toggle-row" for="no-backwards-toggle">
+                <span>Reader-friendly (no backwards words)</span>
+                <input type="checkbox" id="no-backwards-toggle" checked>
+              </label>
+            </div>
+
+            <!-- Primary Actions -->
+            <div class="action-stack">
+              <button type="button" id="btn-download-pdf" class="btn btn-primary">
+                <span>Download Free 2-Page PDF</span>
+              </button>
+              <div class="btn-row">
+                <button type="button" id="btn-regenerate" class="btn btn-secondary">New Puzzle</button>
+                <button type="button" id="btn-print" class="btn btn-secondary">Print Sheet</button>
+              </div>
+            </div>
+
+            <!-- Dynamic Upsell Bridge -->
+            <div class="upsell-strip" id="contextual-upsell">
+              <p id="upsell-copy">
+                Like the hyperlinked E-Ink layout? Get <strong>100 ready-to-solve puzzles</strong> (60 Sudoku + 40 Word Search) sized for all 4 E-Ink tablets.
+              </p>
+              <a id="upsell-cta" class="upsell-link" href="https://lrsberg.gumroad.com/l/eink-puzzle-book" target="_blank" rel="noopener noreferrer">
+                Explore The Ultimate E-Ink Puzzle Book ($12.99) →
+              </a>
+            </div>
+          </aside>
+
+          <!-- Live Page Preview -->
+          <div class="studio-preview" aria-label="Live PDF Page Preview">
+            <div class="preview-toolbar">
+              <div class="preview-meta">
+                <span class="spec-chip" id="preview-device-chip">reMarkable Paper Pro</span>
+                <span class="spec-chip" id="preview-page-chip">Page 1 of 2 · Puzzle</span>
+              </div>
+              <div class="preview-toggles">
+                <button type="button" id="btn-margin-guide" class="mini-btn is-active" title="Show left toolbar-safe margin">Margin Guide</button>
+                <button type="button" id="btn-toggle-solution" class="mini-btn">Show Solution</button>
+              </div>
+            </div>
+
+            <div class="page-stage">
+              <div id="device-frame" class="device-frame is-eink show-margin-guide" style="aspect-ratio: 7.1 / 9.4;">
+                <div class="toolbar-margin-overlay" aria-hidden="true">
+                  <span class="toolbar-margin-label">Toolbar-Safe 11.5%</span>
+                </div>
+                <div id="sheet-inner" class="sheet-inner">
+                  <!-- Rendered dynamically by js/app.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Published Catalog -->
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Published Catalog · Lars Berg</span>
+          <h2>Full puzzle collections for E-Ink &amp; print.</h2>
+          <p>
+            Every book is built from scratch with clean typography, guaranteed unique Sudoku solutions, and senior-friendly Word Search grids without awkward backwards words.
+          </p>
+        </div>
+
+        <!-- Featured E-Ink Bundle -->
+        <article class="featured-product">
+          <div class="featured-media">
+            <img src="assets/eink-bundle-banner.jpg" alt="The Ultimate E-Ink Puzzle Book preview for reMarkable and Kindle Scribe" width="1280" height="720" loading="lazy">
+          </div>
+          <div>
+            <span class="product-meta-tag">Digital Hyperlinked Bundle · 4 Devices Included</span>
+            <h3 class="product-title">The Ultimate E-Ink Puzzle Book</h3>
+            <p class="product-desc">
+              100 screen-calm puzzles engineered specifically for digital paper. Tap any puzzle from the master index, solve directly with your stylus, and jump straight to the matching solution — and back — in a single tap.
+            </p>
+            <ul class="spec-list">
+              <li>60 Unique-Solution Sudokus (20 Easy, 20 Medium, 20 Hard)</li>
+              <li>40 Themed 12×12 Word Searches (no backwards words)</li>
+              <li>4 dedicated PDFs: Paper Pro (11.8"), Paper Pro Move (7.3"), reMarkable 2 (10.3") &amp; Kindle Scribe (10.2")</li>
+              <li>11.5% left toolbar-safe margins + quick transfer guide included</li>
+            </ul>
+            <div class="product-actions">
+              <a href="https://lrsberg.gumroad.com/l/eink-puzzle-book" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Get on Gumroad</a>
+              <span class="price-note">$12.99 · Instant Download</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Large Print Word Search Books -->
+        <div class="books-grid">
+          <!-- Book 1: Cozy Cabin -->
+          <article class="book-card">
+            <div class="book-cover-wrap">
+              <img src="assets/cozy-cabin-cover.jpg" alt="Cozy Cabin and Country Living Large Print Word Search book cover by Lars Berg" width="858" height="1100" loading="lazy">
+            </div>
+            <div class="book-info">
+              <span class="product-meta-tag">Paperback &amp; Printable PDF</span>
+              <h3 class="product-title">Cozy Cabin &amp; Country Living</h3>
+              <p class="product-desc">
+                Unwind by the fireside with 80 relaxing themed puzzles celebrating rustic traditions, woodland wildlife, country kitchens, and quiet nature retreats.
+              </p>
+              <ul class="spec-list">
+                <li>80 unique themes · 1,200 words total</li>
+                <li>True Large Print with spacious 15×15 grids</li>
+                <li>No backwards words + full solutions in back</li>
+              </ul>
+              <div class="product-actions">
+                <a href="https://www.amazon.com/dp/B0HTQXDQPZ" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Amazon Paperback</a>
+                <a href="https://lrsberg.gumroad.com/l/cozy-cabin-word-search" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Printable PDF</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Book 2: Nostalgic 1960s & 1970s -->
+          <article class="book-card">
+            <div class="book-cover-wrap">
+              <img src="assets/retro-60s-70s-cover.jpg" alt="Nostalgic 1960s and 1970s Large Print Word Search book cover by Lars Berg" width="860" height="1100" loading="lazy">
+            </div>
+            <div class="book-info">
+              <span class="product-meta-tag">Paperback &amp; Printable PDF</span>
+              <h3 class="product-title">Nostalgic 1960s &amp; 1970s</h3>
+              <p class="product-desc">
+                Take a groovy trip down memory lane — from spinning vinyl records and cruising to the drive-in to Saturday morning cartoons and classic retro culture.
+              </p>
+              <ul class="spec-list">
+                <li>80 retro themes · 1,200 words total</li>
+                <li>True Large Print with spacious 15×15 grids</li>
+                <li>No backwards words + full solutions in back</li>
+              </ul>
+              <div class="product-actions">
+                <a href="https://www.amazon.com/dp/B0HTR41GGX" class="btn btn-cedar" target="_blank" rel="noopener noreferrer">Amazon Paperback</a>
+                <a href="https://lrsberg.gumroad.com/l/nostalgic-60s-70s-word-search" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Printable PDF</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Device Guide -->
+    <section id="devices" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Engineered for Digital Paper</span>
+          <h2>Sized to your exact E-Ink screen.</h2>
+          <p>
+            Generic 8.5×11" PDFs shrink down awkwardly on E-Ink tablets and get covered by the stylus toolbar. Every Lookout Publishing E-Ink file uses exact native proportions and an 11.5% left margin.
+          </p>
+        </div>
+
+        <div class="devices-grid">
+          <div class="device-card">
+            <h3>reMarkable Paper Pro</h3>
+            <span class="device-dim">7.1" × 9.4" · 11.8" Color</span>
+            <p>Tuned with muted forest-green accents and sage solution highlights that render cleanly on Gallery 3 color e-ink.</p>
+          </div>
+          <div class="device-card">
+            <h3>Paper Pro Move</h3>
+            <span class="device-dim">3.6" × 6.4" · 7.3" Compact</span>
+            <p>Dedicated pocket layout with compact navigation buttons and scaled typography so grids stay crisp and writable.</p>
+          </div>
+          <div class="device-card">
+            <h3>reMarkable 2 / Pure</h3>
+            <span class="device-dim">6.2" × 8.2" · 10.3" Mono</span>
+            <p>High-contrast monochrome ink and clean grayscale shading for zero glare and instant screen refresh.</p>
+          </div>
+          <div class="device-card">
+            <h3>Kindle Scribe</h3>
+            <span class="device-dim">6.1" × 8.1" · 10.2" Mono</span>
+            <p>Native Scribe proportions with full internal PDF hyperlink support when imported through Send to Kindle.</p>
+          </div>
+        </div>
+
+        <div class="transfer-note">
+          <div>
+            <h3>Transfer to reMarkable (30 seconds)</h3>
+            <p>Open the reMarkable desktop, mobile, or web app at <strong>my.remarkable.com</strong> and drag your downloaded PDF right in. Tap the top-right <strong>Solution →</strong> button directly with your finger or stylus.</p>
+          </div>
+          <div>
+            <h3>Transfer to Kindle Scribe (30 seconds)</h3>
+            <p>Upload the PDF at <strong>amazon.com/sendtokindle</strong> (do not transfer via USB cable, as Send to Kindle enables full stylus writing and clickable PDF links).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy">
+            <span class="eyebrow">About Lookout Publishing</span>
+            <h2 style="font-family: var(--font-serif); font-size: clamp(1.6rem, 2.8vw, 2.15rem); margin: 10px 0 16px; letter-spacing: -0.025em; line-height: 1.2;">Thoughtful puzzles without visual clutter.</h2>
+            <p>
+              Lookout Publishing is an independent imprint by <strong>Lars Berg</strong>, focused on calm, tactile puzzle books for E-Ink tablets and Large Print readers.
+            </p>
+            <p>
+              Whether you are relaxing with a cup of coffee and a pencil or unwinding on a reMarkable tablet without notifications, every grid is algorithmically checked for fairness, legibility, and generous breathing room.
+            </p>
+          </div>
+          <div class="pillars">
+            <div class="pillar">
+              <h3>Guaranteed Unique Sudoku Solutions</h3>
+              <p>Every Sudoku puzzle is verified by a backtracking uniqueness solver — never ambiguous, never guesswork.</p>
+            </div>
+            <div class="pillar">
+              <h3>True Large Print &amp; No Backwards Words</h3>
+              <p>Spacious 15×15 grids and forward-only reading directions keep Word Searches relaxing for adults and seniors.</p>
+            </div>
+            <div class="pillar">
+              <h3>Privacy-First Free Tool</h3>
+              <p>This generator runs 100% inside your browser. No account, no tracking cookies, and instant vector PDF downloads.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Lars Berg · Lookout Publishing</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#studio">Free Generator</a>
+        <a href="https://lrsberg.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Store</a>
+        <a href="https://lrsberg.gumroad.com/l/eink-puzzle-book" target="_blank" rel="noopener noreferrer">E-Ink Bundle</a>
+        <a href="https://www.amazon.com/dp/B0HTQXDQPZ" target="_blank" rel="noopener noreferrer">Cozy Cabin (Amazon)</a>
+        <a href="https://www.amazon.com/dp/B0HTR41GGX" target="_blank" rel="noopener noreferrer">1960s &amp; 1970s (Amazon)</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
